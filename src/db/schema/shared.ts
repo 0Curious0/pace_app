@@ -1,11 +1,13 @@
 import { integer, text } from 'drizzle-orm/sqlite-core';
-import * as Crypto from 'expo-crypto';
 
-/** UUID v4 text primary key, generated in app code on insert. */
+/**
+ * UUID v4 text primary key, generated in app code on insert.
+ * `expo-crypto` is required lazily so `drizzle-kit` (plain Node) can load this schema.
+ */
 export const primaryId = (columnName: string) =>
   text(columnName)
     .primaryKey()
-    .$defaultFn(() => Crypto.randomUUID());
+    .$defaultFn(() => (require('expo-crypto') as typeof import('expo-crypto')).randomUUID());
 
 /** `created_at` / `updated_at` as unix epoch milliseconds. `updated_at` refreshes on every Drizzle update. */
 export const timestamps = {
