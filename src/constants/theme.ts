@@ -14,6 +14,13 @@ export interface ThemeColors {
   border: string;
   accent: string;
   accentText: string;
+  /** Strong cards and category tiles. */
+  plum: string;
+  /** Secondary cards and avatars. */
+  lightPlum: string;
+  /** Text and glyphs on `plum` and `lightPlum` surfaces. */
+  onPlum: string;
+  green: string;
   success: string;
   warning: string;
   danger: string;
@@ -49,8 +56,10 @@ const progressFonts: ThemeFonts = {
 };
 
 /**
- * Placeholder palettes for the four app themes.
- * Replace with finalized Figma tokens when UI designs are integrated.
+ * Palettes for the four app themes. The Money palettes come from the Figma designs
+ * (`success`, `warning`, `danger` and `border` are still placeholders there).
+ * The Progress palettes, and their `plum`/`lightPlum`/`onPlum`/`green` tokens, are placeholders
+ * until the Progress designs are integrated.
  */
 export const Themes: Record<ThemeName, AppTheme> = {
   moneyLight: {
@@ -58,14 +67,18 @@ export const Themes: Record<ThemeName, AppTheme> = {
     module: 'money',
     mode: 'light',
     colors: {
-      background: '#F7F8FA',
+      background: '#F7F2F7',
       surface: '#FFFFFF',
-      surfaceElevated: '#EEF2F6',
-      text: '#0F172A',
-      textSecondary: '#475569',
+      surfaceElevated: '#FFFFFF',
+      text: '#17131C',
+      textSecondary: '#77717C',
       border: '#E2E8F0',
-      accent: '#0F766E',
-      accentText: '#FFFFFF',
+      accent: '#F48668',
+      accentText: '#17131C',
+      plum: '#48204D',
+      lightPlum: '#A16BA8',
+      onPlum: '#FFFFFF',
+      green: '#426D3D',
       success: '#15803D',
       warning: '#B45309',
       danger: '#B91C1C',
@@ -77,14 +90,18 @@ export const Themes: Record<ThemeName, AppTheme> = {
     module: 'money',
     mode: 'dark',
     colors: {
-      background: '#0B0F14',
-      surface: '#141B24',
-      surfaceElevated: '#1E293B',
-      text: '#F8FAFC',
-      textSecondary: '#94A3B8',
+      background: '#151515',
+      surface: '#1F1F1F',
+      surfaceElevated: '#1F1F1F',
+      text: '#F5EFF7',
+      textSecondary: '#B8AEBB',
       border: '#263244',
-      accent: '#2DD4BF',
-      accentText: '#042F2E',
+      accent: '#F48668',
+      accentText: '#F5EFF7',
+      plum: '#201C20',
+      lightPlum: '#3D2640',
+      onPlum: '#FFFFFF',
+      green: '#426D3D',
       success: '#4ADE80',
       warning: '#FBBF24',
       danger: '#F87171',
@@ -104,6 +121,10 @@ export const Themes: Record<ThemeName, AppTheme> = {
       border: '#E4E4E7',
       accent: '#4F46E5',
       accentText: '#FFFFFF',
+      plum: '#4F46E5',
+      lightPlum: '#818CF8',
+      onPlum: '#FFFFFF',
+      green: '#16A34A',
       success: '#16A34A',
       warning: '#D97706',
       danger: '#DC2626',
@@ -123,6 +144,10 @@ export const Themes: Record<ThemeName, AppTheme> = {
       border: '#27272A',
       accent: '#818CF8',
       accentText: '#1E1B4B',
+      plum: '#818CF8',
+      lightPlum: '#312E81',
+      onPlum: '#FFFFFF',
+      green: '#4ADE80',
       success: '#4ADE80',
       warning: '#FBBF24',
       danger: '#F87171',
