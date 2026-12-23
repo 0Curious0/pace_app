@@ -14,6 +14,10 @@ export const categories = sqliteTable(
     transactionType: text('transaction_type', { enum: TRANSACTION_TYPES }).notNull(),
     /** Seeded "Settlement" categories; the app blocks editing and deleting them. */
     isSystem: integer('is_system', { mode: 'boolean' }).notNull().default(false),
+    /** App-defined icon key (for example `groceries`); the UI maps it to a glyph, unknown keys fall back. */
+    icon: text('icon').notNull().default('other'),
+    /** Theme palette key for the icon tile background (for example `plum`); the glyph is always white. */
+    iconColor: text('icon_color').notNull().default('plum'),
     ...timestamps,
   },
   (t) => [

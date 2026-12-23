@@ -7,6 +7,7 @@ import { integer, text } from 'drizzle-orm/sqlite-core';
 export const primaryId = (columnName: string) =>
   text(columnName)
     .primaryKey()
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     .$defaultFn(() => (require('expo-crypto') as typeof import('expo-crypto')).randomUUID());
 
 /** `created_at` / `updated_at` as unix epoch milliseconds. `updated_at` refreshes on every Drizzle update. */

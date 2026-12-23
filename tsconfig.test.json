@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "src/db/testing/**/*.ts",
+    "src/db/__tests__/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

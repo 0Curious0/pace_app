@@ -1,0 +1,891 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "05863e5b-91a6-482f-9314-a4d5761690e5",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "budgets": {
+      "name": "budgets",
+      "columns": {
+        "budget_id": {
+          "name": "budget_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_budgets_overall": {
+          "name": "uq_budgets_overall",
+          "columns": [
+            "(1)"
+          ],
+          "isUnique": true,
+          "where": "\"budgets\".\"category_id\" IS NULL"
+        },
+        "uq_budgets_category": {
+          "name": "uq_budgets_category",
+          "columns": [
+            "category_id"
+          ],
+          "isUnique": true,
+          "where": "\"budgets\".\"category_id\" IS NOT NULL"
+        }
+      },
+      "foreignKeys": {
+        "budgets_category_id_categories_category_id_fk": {
+          "name": "budgets_category_id_categories_category_id_fk",
+          "tableFrom": "budgets",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "category_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_budgets_amount": {
+          "name": "chk_budgets_amount",
+          "value": "\"budgets\".\"amount_minor\" > 0"
+        }
+      }
+    },
+    "categories": {
+      "name": "categories",
+      "columns": {
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "transaction_type": {
+          "name": "transaction_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_system": {
+          "name": "is_system",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_categories_type_name": {
+          "name": "uq_categories_type_name",
+          "columns": [
+            "transaction_type",
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_categories_type": {
+          "name": "chk_categories_type",
+          "value": "\"categories\".\"transaction_type\" IN ('INCOME', 'EXPENSE')"
+        },
+        "chk_categories_name": {
+          "name": "chk_categories_name",
+          "value": "length(trim(\"categories\".\"name\")) > 0"
+        }
+      }
+    },
+    "due_transactions": {
+      "name": "due_transactions",
+      "columns": {
+        "due_transaction_id": {
+          "name": "due_transaction_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "from_person_id": {
+          "name": "from_person_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "to_person_id": {
+          "name": "to_person_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "settled_at": {
+          "name": "settled_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "shared_transaction_id": {
+          "name": "shared_transaction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_dues_from_person": {
+          "name": "idx_dues_from_person",
+          "columns": [
+            "from_person_id"
+          ],
+          "isUnique": false
+        },
+        "idx_dues_to_person": {
+          "name": "idx_dues_to_person",
+          "columns": [
+            "to_person_id"
+          ],
+          "isUnique": false
+        },
+        "idx_dues_shared_transaction": {
+          "name": "idx_dues_shared_transaction",
+          "columns": [
+            "shared_transaction_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "due_transactions_from_person_id_people_person_id_fk": {
+          "name": "due_transactions_from_person_id_people_person_id_fk",
+          "tableFrom": "due_transactions",
+          "tableTo": "people",
+          "columnsFrom": [
+            "from_person_id"
+          ],
+          "columnsTo": [
+            "person_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "due_transactions_to_person_id_people_person_id_fk": {
+          "name": "due_transactions_to_person_id_people_person_id_fk",
+          "tableFrom": "due_transactions",
+          "tableTo": "people",
+          "columnsFrom": [
+            "to_person_id"
+          ],
+          "columnsTo": [
+            "person_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "due_transactions_shared_transaction_id_shared_transactions_shared_transaction_id_fk": {
+          "name": "due_transactions_shared_transaction_id_shared_transactions_shared_transaction_id_fk",
+          "tableFrom": "due_transactions",
+          "tableTo": "shared_transactions",
+          "columnsFrom": [
+            "shared_transaction_id"
+          ],
+          "columnsTo": [
+            "shared_transaction_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_dues_amount": {
+          "name": "chk_dues_amount",
+          "value": "\"due_transactions\".\"amount_minor\" > 0"
+        },
+        "chk_dues_distinct_people": {
+          "name": "chk_dues_distinct_people",
+          "value": "\"due_transactions\".\"from_person_id\" <> \"due_transactions\".\"to_person_id\""
+        }
+      }
+    },
+    "people": {
+      "name": "people",
+      "columns": {
+        "person_id": {
+          "name": "person_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_current_user": {
+          "name": "is_current_user",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_people_current_user": {
+          "name": "uq_people_current_user",
+          "columns": [
+            "is_current_user"
+          ],
+          "isUnique": true,
+          "where": "\"people\".\"is_current_user\" = 1"
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_people_name": {
+          "name": "chk_people_name",
+          "value": "length(trim(\"people\".\"name\")) > 0"
+        }
+      }
+    },
+    "recurring_transactions": {
+      "name": "recurring_transactions",
+      "columns": {
+        "recurring_transaction_id": {
+          "name": "recurring_transaction_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "transaction_type": {
+          "name": "transaction_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "start_at": {
+          "name": "start_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "interval_value": {
+          "name": "interval_value",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "interval_unit": {
+          "name": "interval_unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "next_due_at": {
+          "name": "next_due_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "end_after_occurrences": {
+          "name": "end_after_occurrences",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "end_date": {
+          "name": "end_date",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "occurrences_created": {
+          "name": "occurrences_created",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_recurring_next_due": {
+          "name": "idx_recurring_next_due",
+          "columns": [
+            "next_due_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "recurring_transactions_category_id_categories_category_id_fk": {
+          "name": "recurring_transactions_category_id_categories_category_id_fk",
+          "tableFrom": "recurring_transactions",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "category_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_recurring_amount": {
+          "name": "chk_recurring_amount",
+          "value": "\"recurring_transactions\".\"amount_minor\" > 0"
+        },
+        "chk_recurring_type": {
+          "name": "chk_recurring_type",
+          "value": "\"recurring_transactions\".\"transaction_type\" IN ('INCOME', 'EXPENSE')"
+        },
+        "chk_recurring_interval_value": {
+          "name": "chk_recurring_interval_value",
+          "value": "\"recurring_transactions\".\"interval_value\" > 0"
+        },
+        "chk_recurring_interval_unit": {
+          "name": "chk_recurring_interval_unit",
+          "value": "\"recurring_transactions\".\"interval_unit\" IN ('DAY', 'WEEK', 'MONTH')"
+        },
+        "chk_recurring_end_after": {
+          "name": "chk_recurring_end_after",
+          "value": "\"recurring_transactions\".\"end_after_occurrences\" IS NULL OR \"recurring_transactions\".\"end_after_occurrences\" > 0"
+        },
+        "chk_recurring_occurrences": {
+          "name": "chk_recurring_occurrences",
+          "value": "\"recurring_transactions\".\"occurrences_created\" >= 0"
+        }
+      }
+    },
+    "shared_transaction_participants": {
+      "name": "shared_transaction_participants",
+      "columns": {
+        "shared_transaction_id": {
+          "name": "shared_transaction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "person_id": {
+          "name": "person_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "share_amount_minor": {
+          "name": "share_amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_shared_participants_person": {
+          "name": "idx_shared_participants_person",
+          "columns": [
+            "person_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "shared_transaction_participants_shared_transaction_id_shared_transactions_shared_transaction_id_fk": {
+          "name": "shared_transaction_participants_shared_transaction_id_shared_transactions_shared_transaction_id_fk",
+          "tableFrom": "shared_transaction_participants",
+          "tableTo": "shared_transactions",
+          "columnsFrom": [
+            "shared_transaction_id"
+          ],
+          "columnsTo": [
+            "shared_transaction_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "shared_transaction_participants_person_id_people_person_id_fk": {
+          "name": "shared_transaction_participants_person_id_people_person_id_fk",
+          "tableFrom": "shared_transaction_participants",
+          "tableTo": "people",
+          "columnsFrom": [
+            "person_id"
+          ],
+          "columnsTo": [
+            "person_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "shared_transaction_participants_shared_transaction_id_person_id_pk": {
+          "columns": [
+            "shared_transaction_id",
+            "person_id"
+          ],
+          "name": "shared_transaction_participants_shared_transaction_id_person_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_shared_participants_share": {
+          "name": "chk_shared_participants_share",
+          "value": "\"shared_transaction_participants\".\"share_amount_minor\" > 0"
+        }
+      }
+    },
+    "shared_transactions": {
+      "name": "shared_transactions",
+      "columns": {
+        "shared_transaction_id": {
+          "name": "shared_transaction_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "total_amount_minor": {
+          "name": "total_amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "shared_transactions_category_id_categories_category_id_fk": {
+          "name": "shared_transactions_category_id_categories_category_id_fk",
+          "tableFrom": "shared_transactions",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "category_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_shared_transactions_total": {
+          "name": "chk_shared_transactions_total",
+          "value": "\"shared_transactions\".\"total_amount_minor\" > 0"
+        }
+      }
+    },
+    "transactions": {
+      "name": "transactions",
+      "columns": {
+        "transaction_id": {
+          "name": "transaction_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "transaction_type": {
+          "name": "transaction_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "recurring_transaction_id": {
+          "name": "recurring_transaction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "shared_transaction_id": {
+          "name": "shared_transaction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_transactions_occurred_at": {
+          "name": "idx_transactions_occurred_at",
+          "columns": [
+            "occurred_at"
+          ],
+          "isUnique": false
+        },
+        "idx_transactions_category_date": {
+          "name": "idx_transactions_category_date",
+          "columns": [
+            "category_id",
+            "occurred_at"
+          ],
+          "isUnique": false
+        },
+        "idx_transactions_type_date": {
+          "name": "idx_transactions_type_date",
+          "columns": [
+            "transaction_type",
+            "occurred_at"
+          ],
+          "isUnique": false
+        },
+        "idx_transactions_shared": {
+          "name": "idx_transactions_shared",
+          "columns": [
+            "shared_transaction_id"
+          ],
+          "isUnique": false
+        },
+        "idx_transactions_recurring": {
+          "name": "idx_transactions_recurring",
+          "columns": [
+            "recurring_transaction_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "transactions_category_id_categories_category_id_fk": {
+          "name": "transactions_category_id_categories_category_id_fk",
+          "tableFrom": "transactions",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "category_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "transactions_recurring_transaction_id_recurring_transactions_recurring_transaction_id_fk": {
+          "name": "transactions_recurring_transaction_id_recurring_transactions_recurring_transaction_id_fk",
+          "tableFrom": "transactions",
+          "tableTo": "recurring_transactions",
+          "columnsFrom": [
+            "recurring_transaction_id"
+          ],
+          "columnsTo": [
+            "recurring_transaction_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "transactions_shared_transaction_id_shared_transactions_shared_transaction_id_fk": {
+          "name": "transactions_shared_transaction_id_shared_transactions_shared_transaction_id_fk",
+          "tableFrom": "transactions",
+          "tableTo": "shared_transactions",
+          "columnsFrom": [
+            "shared_transaction_id"
+          ],
+          "columnsTo": [
+            "shared_transaction_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_transactions_amount": {
+          "name": "chk_transactions_amount",
+          "value": "\"transactions\".\"amount_minor\" > 0"
+        },
+        "chk_transactions_type": {
+          "name": "chk_transactions_type",
+          "value": "\"transactions\".\"transaction_type\" IN ('INCOME', 'EXPENSE')"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {
+      "uq_budgets_overall": {
+        "columns": {
+          "(1)": {
+            "isExpression": true
+          }
+        }
+      }
+    }
+  }
+}

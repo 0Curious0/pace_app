@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ModuleSwitchButton } from '@/components/module-switch-button';
 import { APP_FONTS } from '@/constants/fonts';
 import { AppProvider, useAppContext } from '@/context/app-context';
+import { DatabaseProvider } from '@/db/database-provider';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -43,9 +44,11 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <AppProvider>
-        <RootNavigator />
-      </AppProvider>
+      <DatabaseProvider>
+        <AppProvider>
+          <RootNavigator />
+        </AppProvider>
+      </DatabaseProvider>
     </SafeAreaProvider>
   );
 }
