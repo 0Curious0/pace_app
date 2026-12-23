@@ -306,6 +306,26 @@ describe('due_transactions', () => {
     expect(count(db, 'due_transactions', 'settled_at IS NULL')).toBe(1);
   });
 
+  it('starts with no settlement transaction', () => {
+    addDue();
+
+    expect(count(db, 'due_transactions', 'settlement_transaction_id IS NULL')).toBe(1);
+  });
+
+  it('clears the settlement link when its transaction is deleted', () => {
+    addCategory({ category_id: 'cat-settle', name: 'Settlement', transaction_type: 'INCOME' });
+    addTransaction({
+      transaction_id: 't-settle',
+      transaction_type: 'INCOME',
+      category_id: 'cat-settle',
+    });
+    addDue({ settled_at: 1, settlement_transaction_id: 't-settle' });
+
+    db.exec("DELETE FROM transactions WHERE transaction_id = 't-settle'");
+
+    expect(count(db, 'due_transactions', 'settlement_transaction_id IS NULL')).toBe(1);
+  });
+
   it('allows a due with no shared transaction', () => {
     expect(() => addDue({ shared_transaction_id: null })).not.toThrow();
   });

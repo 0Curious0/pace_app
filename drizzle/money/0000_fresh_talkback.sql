@@ -15,6 +15,8 @@ CREATE TABLE `categories` (
 	`name` text NOT NULL,
 	`transaction_type` text NOT NULL,
 	`is_system` integer DEFAULT false NOT NULL,
+	`icon` text DEFAULT 'other' NOT NULL,
+	`icon_color` text DEFAULT 'plum' NOT NULL,
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	CONSTRAINT "chk_categories_type" CHECK("categories"."transaction_type" IN ('INCOME', 'EXPENSE')),
@@ -31,11 +33,13 @@ CREATE TABLE `due_transactions` (
 	`occurred_at` integer NOT NULL,
 	`settled_at` integer,
 	`shared_transaction_id` text,
+	`settlement_transaction_id` text,
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	FOREIGN KEY (`from_person_id`) REFERENCES `people`(`person_id`) ON UPDATE no action ON DELETE restrict,
 	FOREIGN KEY (`to_person_id`) REFERENCES `people`(`person_id`) ON UPDATE no action ON DELETE restrict,
 	FOREIGN KEY (`shared_transaction_id`) REFERENCES `shared_transactions`(`shared_transaction_id`) ON UPDATE no action ON DELETE cascade,
+	FOREIGN KEY (`settlement_transaction_id`) REFERENCES `transactions`(`transaction_id`) ON UPDATE no action ON DELETE set null,
 	CONSTRAINT "chk_dues_amount" CHECK("due_transactions"."amount_minor" > 0),
 	CONSTRAINT "chk_dues_distinct_people" CHECK("due_transactions"."from_person_id" <> "due_transactions"."to_person_id")
 );
@@ -43,6 +47,7 @@ CREATE TABLE `due_transactions` (
 CREATE INDEX `idx_dues_from_person` ON `due_transactions` (`from_person_id`);--> statement-breakpoint
 CREATE INDEX `idx_dues_to_person` ON `due_transactions` (`to_person_id`);--> statement-breakpoint
 CREATE INDEX `idx_dues_shared_transaction` ON `due_transactions` (`shared_transaction_id`);--> statement-breakpoint
+CREATE INDEX `idx_dues_settlement_transaction` ON `due_transactions` (`settlement_transaction_id`);--> statement-breakpoint
 CREATE TABLE `people` (
 	`person_id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,
